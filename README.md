@@ -33,4 +33,32 @@ docker compose exec web python manage.py createsuperuser
 | `POST /api/orders/` | Новый заказ с полями `book` и `quantity` |
 | `DELETE /api/orders/{id}/` | Удаление своего заказа |
 
+## Проверка заказов
+
+На чистой базе добавьте книгу через `docker compose exec web python manage.py shell`:
+
+```python
+from shop.models import Author, Book
+
+author = Author.objects.create(name="Михаил Булгаков")
+book = Book.objects.create(title="Мастер и Маргарита", year=1967, price="750.00")
+book.authors.add(author)
+print(book.pk)
+```
+
+Войдите в DRF и отправьте запросы через форму в [разделе заказов](http://localhost:8000/api/orders/). Подставьте ID добавленной книги вместо `1`.
+
+| Метод и адрес | Тело запроса | Ожидаемый результат |
+| --- | --- | --- |
+| `POST /api/orders/` | `{"book": 1, "quantity": 1}` | `201 Created` и созданный заказ |
+| `POST /api/orders/` | `{"book": 1, "quantity": 0}` | `400 Bad Request` с ошибкой поля `quantity` |
+
+Автоматические тесты запускаются на отдельной тестовой базе.
+
+```bash
+docker compose run --rm web python manage.py test
+```
+
+## Остановка
+
 Чтобы остановить проект, выполните `docker compose down`. Для удаления базы вместе с контейнером используйте `docker compose down --volumes`.

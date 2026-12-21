@@ -30,3 +30,10 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = ("id", "book", "owner", "quantity")
         read_only_fields = ("owner",)
+        extra_kwargs = {"quantity": {"min_value": 1}}
+
+    def validate_book(self, book):
+        """Only books that are available can be ordered."""
+        if not book.available:
+            raise serializers.ValidationError("Книга недоступна для заказа.")
+        return book
