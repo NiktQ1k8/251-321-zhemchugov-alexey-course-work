@@ -35,20 +35,28 @@ docker compose exec web python manage.py createsuperuser
 
 Чтобы открыть вторую страницу каталога, добавьте `?page=2`. В ответе `count` содержит общее число книг, а `results` — книги текущей страницы.
 
-## Проверка заказов
+## Демонстрационный каталог
 
-На чистой базе добавьте книгу через `docker compose exec web python manage.py shell`:
+В чистую базу загрузите 11 книг и их авторов.
 
-```python
-from shop.models import Author, Book
-
-author = Author.objects.create(name="Михаил Булгаков")
-book = Book.objects.create(title="Мастер и Маргарита", year=1967, price="750.00")
-book.authors.add(author)
-print(book.pk)
+```bash
+docker compose exec web python manage.py loaddata catalog
 ```
 
-Войдите в DRF и отправьте запросы через форму в [разделе заказов](http://localhost:8000/api/orders/). Подставьте ID добавленной книги вместо `1`.
+| Запрос | Что показывает |
+| --- | --- |
+| `GET /api/books/?author=2` | Книги Ильи Ильфа |
+| `GET /api/books/?year=2022` | Издания 2022 года |
+| `GET /api/books/?price_max=900` | Издания по цене до 900 включительно |
+| `GET /api/books/?hardcover=true` | Издания в твёрдом переплёте |
+| `GET /api/books/?available=true` | Книги, доступные для заказа |
+| `GET /api/books/?author=2&available=true` | Доступные книги Ильи Ильфа |
+
+«Двенадцать стульев» появится по одному разу и с `author=2` (Илья Ильф), и с `author=3` (Евгений Петров). Для `year=1900` ответ содержит пустой `results`.
+
+## Проверка заказов
+
+Войдите в DRF и отправьте запросы через форму в [разделе заказов](http://localhost:8000/api/orders/). Книга с ID `1` из демонстрационного каталога доступна для заказа.
 
 | Метод и адрес | Тело запроса | Ожидаемый результат |
 | --- | --- | --- |

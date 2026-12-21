@@ -1,9 +1,11 @@
 """Public catalog and order views."""
 
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
 
+from .filters import BookFilter
 from .models import Book, Order
 from .serializers import BookSerializer, OrderSerializer
 
@@ -21,6 +23,8 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = BookSerializer
     permission_classes = [AllowAny]
     pagination_class = BookPagination
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = BookFilter
 
 
 class OrderViewSet(

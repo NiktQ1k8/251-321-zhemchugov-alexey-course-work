@@ -1,0 +1,200 @@
+[
+  {
+    "model": "shop.author",
+    "pk": 1,
+    "fields": {
+      "name": "Михаил Булгаков"
+    }
+  },
+  {
+    "model": "shop.author",
+    "pk": 2,
+    "fields": {
+      "name": "Илья Ильф"
+    }
+  },
+  {
+    "model": "shop.author",
+    "pk": 3,
+    "fields": {
+      "name": "Евгений Петров"
+    }
+  },
+  {
+    "model": "shop.author",
+    "pk": 4,
+    "fields": {
+      "name": "Антон Чехов"
+    }
+  },
+  {
+    "model": "shop.author",
+    "pk": 5,
+    "fields": {
+      "name": "Фёдор Достоевский"
+    }
+  },
+  {
+    "model": "shop.author",
+    "pk": 6,
+    "fields": {
+      "name": "Александр Пушкин"
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 1,
+    "fields": {
+      "title": "Мастер и Маргарита",
+      "authors": [
+        1
+      ],
+      "year": 2022,
+      "price": "850.00",
+      "hardcover": true,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 2,
+    "fields": {
+      "title": "Мастер и Маргарита",
+      "authors": [
+        1
+      ],
+      "year": 2024,
+      "price": "1150.00",
+      "hardcover": false,
+      "available": false
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 3,
+    "fields": {
+      "title": "Собачье сердце",
+      "authors": [
+        1
+      ],
+      "year": 2025,
+      "price": "550.00",
+      "hardcover": false,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 4,
+    "fields": {
+      "title": "Двенадцать стульев",
+      "authors": [
+        2,
+        3
+      ],
+      "year": 2022,
+      "price": "790.00",
+      "hardcover": true,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 5,
+    "fields": {
+      "title": "Золотой телёнок",
+      "authors": [
+        2,
+        3
+      ],
+      "year": 2023,
+      "price": "940.00",
+      "hardcover": false,
+      "available": false
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 6,
+    "fields": {
+      "title": "Палата № 6",
+      "authors": [
+        4
+      ],
+      "year": 2022,
+      "price": "450.00",
+      "hardcover": false,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 7,
+    "fields": {
+      "title": "Вишнёвый сад",
+      "authors": [
+        4
+      ],
+      "year": 2025,
+      "price": "620.00",
+      "hardcover": true,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 8,
+    "fields": {
+      "title": "Преступление и наказание",
+      "authors": [
+        5
+      ],
+      "year": 2023,
+      "price": "1080.00",
+      "hardcover": true,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 9,
+    "fields": {
+      "title": "Идиот",
+      "authors": [
+        5
+      ],
+      "year": 2024,
+      "price": "700.00",
+      "hardcover": false,
+      "available": true
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 10,
+    "fields": {
+      "title": "Евгений Онегин",
+      "authors": [
+        6
+      ],
+      "year": 2024,
+      "price": "730.00",
+      "hardcover": true,
+      "available": false
+    }
+  },
+  {
+    "model": "shop.book",
+    "pk": 11,
+    "fields": {
+      "title": "Капитанская дочка",
+      "authors": [
+        6
+      ],
+      "year": 2025,
+      "price": "510.00",
+      "hardcover": false,
+      "available": true
+    }
+  }
+]
