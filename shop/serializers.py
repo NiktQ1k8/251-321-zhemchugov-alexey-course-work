@@ -1,0 +1,32 @@
+"""Representations for the catalog and customer orders."""
+
+from rest_framework import serializers
+
+from .models import Author, Book, Order
+
+
+class AuthorSerializer(serializers.ModelSerializer):
+    """Represent an author inside a book."""
+
+    class Meta:
+        model = Author
+        fields = ("id", "name")
+
+
+class BookSerializer(serializers.ModelSerializer):
+    """Show the edition and its authors in the public catalog."""
+
+    authors = AuthorSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Book
+        fields = ("id", "title", "authors", "available", "year", "price", "hardcover")
+
+
+class OrderSerializer(serializers.ModelSerializer):
+    """Accept an order payload and show its server-assigned owner."""
+
+    class Meta:
+        model = Order
+        fields = ("id", "book", "owner", "quantity")
+        read_only_fields = ("owner",)

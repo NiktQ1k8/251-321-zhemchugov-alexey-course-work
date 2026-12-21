@@ -1,0 +1,15 @@
+name: coursework-bookshop
+
+services:
+  web:
+    build: .
+    command: sh -c 'python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000'
+    environment:
+      DJANGO_DB_PATH: /data/db.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - db:/data
+
+volumes:
+  db:
