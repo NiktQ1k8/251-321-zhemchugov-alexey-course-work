@@ -1,10 +1,17 @@
 """Public catalog and order views."""
 
 from rest_framework import mixins, viewsets
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
 
 from .models import Book, Order
 from .serializers import BookSerializer, OrderSerializer
+
+
+class BookPagination(PageNumberPagination):
+    """Split the catalog into pages of ten books."""
+
+    page_size = 10
 
 
 class BookViewSet(viewsets.ReadOnlyModelViewSet):
@@ -13,6 +20,7 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Book.objects.prefetch_related("authors").order_by("title", "pk")
     serializer_class = BookSerializer
     permission_classes = [AllowAny]
+    pagination_class = BookPagination
 
 
 class OrderViewSet(
