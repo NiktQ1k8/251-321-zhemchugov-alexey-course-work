@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 
 class Author(models.Model):
@@ -22,6 +23,7 @@ class Book(models.Model):
     year = models.PositiveSmallIntegerField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     hardcover = models.BooleanField(default=False)
+    history = HistoricalRecords()
 
     def __str__(self):
         return self.title

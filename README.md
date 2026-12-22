@@ -42,6 +42,7 @@ docker compose exec web python manage.py createsuperuser
 
 ```bash
 docker compose exec web python manage.py loaddata catalog
+docker compose exec web python manage.py populate_history --auto
 ```
 
 | Запрос | Что показывает |
@@ -71,6 +72,10 @@ docker compose exec web python manage.py loaddata catalog
 ```bash
 docker compose run --rm web python manage.py test
 ```
+
+## Админка
+
+В [списке книг](http://localhost:8000/admin/shop/book/) откройте книгу, измените цену и нажмите **История**. В списке версий видны обе цены.
 
 ## Остановка
 
