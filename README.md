@@ -29,6 +29,7 @@ docker compose exec web python manage.py createsuperuser
 | --- | --- |
 | `GET /api/books/` | Список книг по 10 на страницу, упорядоченный по названию и ID |
 | `GET /api/books/{id}/` | Карточка книги |
+| `GET /api/books/available/` | Книги, доступные для заказа |
 | `GET /api/orders/` | Заказы текущего пользователя |
 | `POST /api/orders/` | Новый заказ с полями `book` и `quantity` |
 | `DELETE /api/orders/{id}/` | Удаление своего заказа |

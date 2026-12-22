@@ -2,6 +2,7 @@
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
+from rest_framework.decorators import action
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
 
@@ -26,6 +27,11 @@ class BookViewSet(viewsets.ReadOnlyModelViewSet):
     filter_backends = [DjangoFilterBackend, BookTitleSearchFilter]
     filterset_class = BookFilter
     search_fields = ("$title",)
+
+    @action(methods=["get"], detail=False, queryset=queryset.filter(available=True))
+    def available(self, request, *args, **kwargs):
+        """List books that can be ordered."""
+        return self.list(request, *args, **kwargs)
 
 
 class OrderViewSet(
