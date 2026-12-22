@@ -1,6 +1,9 @@
-"""Filters for the public book catalog."""
+"""Filtering and title search for the public catalog."""
+
+import re
 
 from django_filters import rest_framework as filters
+from rest_framework.filters import SearchFilter
 
 from .models import Book
 
@@ -15,3 +18,10 @@ class BookFilter(filters.FilterSet):
     class Meta:
         model = Book
         fields = ("author", "year", "price_max", "hardcover", "available")
+
+
+class BookTitleSearchFilter(SearchFilter):
+    """Search literal text using the Unicode-aware regex lookup on SQLite."""
+
+    def get_search_terms(self, request):
+        return [re.escape(term) for term in super().get_search_terms(request)]
