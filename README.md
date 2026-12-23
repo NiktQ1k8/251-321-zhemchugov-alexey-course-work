@@ -73,6 +73,17 @@ docker compose exec web python manage.py populate_history --auto
 docker compose run --rm web python manage.py test
 ```
 
+## Запросы с Q
+
+Откройте `docker compose exec web python manage.py shell` после загрузки каталога.
+
+```python
+from shop.queries import new_or_hardcover_by_author, paperback_offers
+
+list(new_or_hardcover_by_author(author_id=1, min_year=2024))
+list(paperback_offers(max_price=500, min_year=2025))
+```
+
 ## Админка
 
 В [списке книг](http://localhost:8000/admin/shop/book/) найдите «Булгаков» и примените фильтр доступности. В таблице видна цена и число заказов каждой книги.
