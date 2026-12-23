@@ -31,6 +31,7 @@ docker compose exec web python manage.py createsuperuser
 | `GET /api/books/{id}/` | Карточка книги |
 | `PATCH /api/books/{id}/` | Изменение цены и года сотрудником с правом изменения книг |
 | `GET /api/books/available/` | Книги, доступные для заказа |
+| `POST /api/books/{id}/create-orders/` | Заказ книги из адреса, в теле только `quantity` |
 | `GET /api/orders/` | Заказы текущего пользователя |
 | `POST /api/orders/` | Новый заказ с полями `book` и `quantity` |
 | `DELETE /api/orders/{id}/` | Удаление своего заказа |
@@ -67,6 +68,8 @@ docker compose exec web python manage.py populate_history --auto
 | --- | --- | --- |
 | `POST /api/orders/` | `{"book": 1, "quantity": 1}` | `201 Created` и созданный заказ |
 | `POST /api/orders/` | `{"book": 1, "quantity": 0}` | `400 Bad Request` с ошибкой поля `quantity` |
+
+Ту же книгу можно заказать через `POST /api/books/1/create-orders/` с телом `{"quantity": 1}`. Для обоих адресов действуют одинаковые правила заказа.
 
 Автоматические тесты запускаются на отдельной тестовой базе.
 

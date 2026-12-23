@@ -40,8 +40,21 @@ class OrderSerializer(serializers.ModelSerializer):
         read_only_fields = ("owner",)
         extra_kwargs = {"quantity": {"min_value": 1}}
 
-    def validate_book(self, book):
-        """Only books that are available can be ordered."""
-        if not book.available:
-            raise serializers.ValidationError("Книга недоступна для заказа.")
-        return book
+    def validate(self, attrs):
+        if not attrs["book"].available:
+            raise serializers.ValidationError({"book": "Книга недоступна для заказа."})
+        return attrs
+
+    def create(self, validated_data):
+        validated_data["owner"] = self.context["request"].user
+        return super().create(validated_data)
+
+
+class BookOrderSerializer(OrderSerializer):
+    """Take the ordered book from the detail route."""
+
+    book = serializers.PrimaryKeyRelatedField(read_only=True)
+
+    def validate(self, attrs):
+        attrs["book"] = self.context["book"]
+        return super().validate(attrs)
