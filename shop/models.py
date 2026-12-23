@@ -1,8 +1,19 @@
 """Bookshop catalog and customer orders."""
 
+from decimal import Decimal
+
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator
 from django.db import models
+from django.utils import timezone
 from simple_history.models import HistoricalRecords
+
+
+def validate_publication_year(year):
+    """Reject publication years after the current year."""
+    if year > timezone.localdate().year:
+        raise ValidationError("Год издания не может быть позже текущего.", code="future_year")
 
 
 class Author(models.Model):
@@ -20,8 +31,12 @@ class Book(models.Model):
     title = models.CharField(max_length=255)
     authors = models.ManyToManyField(Author, related_name="books")
     available = models.BooleanField(default=True)
-    year = models.PositiveSmallIntegerField()
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    year = models.PositiveSmallIntegerField(validators=[validate_publication_year])
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal("0.01"))],
+    )
     hardcover = models.BooleanField(default=False)
     history = HistoricalRecords()
 

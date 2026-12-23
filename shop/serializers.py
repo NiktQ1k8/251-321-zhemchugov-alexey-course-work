@@ -23,6 +23,14 @@ class BookSerializer(serializers.ModelSerializer):
         fields = ("id", "title", "authors", "available", "year", "price", "hardcover")
 
 
+class BookEditionSerializer(serializers.ModelSerializer):
+    """Allow catalog editors to change the price and publication year."""
+
+    class Meta:
+        model = Book
+        fields = ("id", "price", "year")
+
+
 class OrderSerializer(serializers.ModelSerializer):
     """Accept an order payload and show its server-assigned owner."""
 
