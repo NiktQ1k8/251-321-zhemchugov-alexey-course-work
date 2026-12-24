@@ -28,7 +28,11 @@ class BookResource(resources.ModelResource):
     )
     available = fields.Field(column_name="Доступность")
 
+    # django-import-export reads this class as configuration.
+    # pylint: disable-next=too-few-public-methods
     class Meta:
+        """Select the exported model and column order."""
+
         model = Book
         fields = ("id", "title", "authors", "year", "hardcover", "price", "available")
         export_order = fields

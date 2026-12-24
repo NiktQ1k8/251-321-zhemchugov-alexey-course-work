@@ -1,0 +1,11 @@
+[MAIN]
+load-plugins=pylint_django
+django-settings-module=bookshop.settings
+ignore=migrations
+
+[FORMAT]
+max-line-length=100
+
+[DESIGN]
+# These infrastructure classes are already part of DRF's view hierarchy.
+ignored-parents=rest_framework.views.APIView,rest_framework.generics.GenericAPIView

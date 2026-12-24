@@ -24,6 +24,7 @@ class OrderAPITests(APITestCase):
         cls.url = reverse("order-list")
 
     def test_create_order_assigns_session_user(self):
+        """Create an order for the caller even when the payload names another user."""
         self.client.force_login(self.buyer)
 
         response = self.client.post(
@@ -40,6 +41,7 @@ class OrderAPITests(APITestCase):
         self.assertEqual(order.quantity, 1)
 
     def test_invalid_order_keeps_existing_orders(self):
+        """Reject unavailable books and invalid quantities without changing saved orders."""
         self.client.force_login(self.buyer)
         existing = Order.objects.create(book=self.book, owner=self.buyer, quantity=1)
         unavailable = Book.objects.create(
@@ -72,6 +74,7 @@ class OrderAPITests(APITestCase):
                 self.assertEqual(existing.owner, self.buyer)
 
     def test_guest_cannot_create_order(self):
+        """Keep the database empty when a guest tries to place an order."""
         response = self.client.post(
             self.url,
             {"book": self.book.pk, "quantity": 1},
@@ -82,6 +85,7 @@ class OrderAPITests(APITestCase):
         self.assertFalse(Order.objects.exists())
 
     def test_list_contains_only_session_users_orders(self):
+        """Return the caller's orders while retaining both customers' records."""
         own_order = Order.objects.create(book=self.book, owner=self.buyer, quantity=1)
         other_order = Order.objects.create(book=self.book, owner=self.other_buyer, quantity=2)
         self.client.force_login(self.buyer)

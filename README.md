@@ -71,10 +71,13 @@ docker compose exec web python manage.py populate_history --auto
 
 Ту же книгу можно заказать через `POST /api/books/1/create-orders/` с телом `{"quantity": 1}`. Для обоих адресов действуют одинаковые правила заказа.
 
-Автоматические тесты запускаются на отдельной тестовой базе.
+## Тесты и линтер
+
+Тесты используют отдельную базу. Pylint с плагином `pylint-django` проверяет `bookshop/`, `shop/` и `manage.py`. Конфигурация исключает служебные файлы миграций.
 
 ```bash
 docker compose run --rm web python manage.py test
+docker compose run --rm web python -m pylint bookshop shop manage.py
 ```
 
 ## Запросы с Q
