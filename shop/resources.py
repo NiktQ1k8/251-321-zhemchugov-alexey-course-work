@@ -15,6 +15,12 @@ class BookResource(resources.ModelResource):
     )
     title = fields.Field(attribute="title", column_name="Название")
     authors = fields.Field(column_name="Авторы")
+    year = fields.Field(
+        attribute="year",
+        column_name="Год издания",
+        widget=widgets.IntegerWidget(coerce_to_string=False),
+    )
+    hardcover = fields.Field(column_name="Переплёт")
     price = fields.Field(
         attribute="price",
         column_name="Цена",
@@ -24,7 +30,7 @@ class BookResource(resources.ModelResource):
 
     class Meta:
         model = Book
-        fields = ("id", "title", "authors", "price", "available")
+        fields = ("id", "title", "authors", "year", "hardcover", "price", "available")
         export_order = fields
 
     def dehydrate_authors(self, book):
@@ -34,3 +40,7 @@ class BookResource(resources.ModelResource):
     def dehydrate_available(self, book):
         """Convert the availability flag to a label."""
         return "Доступна" if book.available else "Недоступна"
+
+    def dehydrate_hardcover(self, book):
+        """Name the binding used for this edition."""
+        return "Твёрдый" if book.hardcover else "Мягкий"
