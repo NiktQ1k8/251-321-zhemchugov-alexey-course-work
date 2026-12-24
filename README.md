@@ -9,21 +9,39 @@
 
 REST API на Django и Django REST Framework. Гости могут просматривать каталог. Покупатели входят через форму DRF и оформляют заказы на книги.
 
+Версии проекта — Python 3.13, Django 5.2 и DRF 3.16.
+
 ## Запуск в Docker (Рекомендуется)
 
 ```bash
 docker compose up --build -d
 ```
 
-Проект использует Python 3.13, Django 5.2 и DRF 3.16. При запуске контейнер применяет миграции. SQLite хранится в томе Compose `db`.
+При сборке устанавливаются зависимости из `requirements.txt`. Контейнер применяет миграции перед запуском сервера. SQLite хранится в томе Compose `db`.
 
-Создать пользователя для проверки входа можно командой:
+## Запуск локально
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Для локального запуска все команды `manage.py` выполняются из корня проекта в активированном окружении, например `python manage.py loaddata catalog`.
+
+## Учётные записи
 
 ```bash
 docker compose exec web python manage.py createsuperuser
 ```
 
-Каталог доступен на <http://localhost:8000/api/books/>. Чтобы войти, нажмите **Log in** в интерфейсе DRF. После входа на странице заказов появится форма создания.
+В виртуальном окружении используйте `python manage.py createsuperuser`. Войдите в [админку](http://localhost:8000/admin/) и добавьте покупателя в разделе «Пользователи». Для входа в API нажмите **Log in** в интерфейсе DRF.
+
+## API
+
+[Каталог](http://localhost:8000/api/books/) доступен без входа. На [странице заказов](http://localhost:8000/api/orders/) после входа появится форма создания.
 
 | Метод и адрес | Назначение |
 | --- | --- |
@@ -79,6 +97,8 @@ docker compose exec web python manage.py populate_history --auto
 docker compose run --rm web python manage.py test
 docker compose run --rm web python -m pylint bookshop shop manage.py
 ```
+
+В виртуальном окружении выполните `python manage.py test` и `python -m pylint bookshop shop manage.py`.
 
 ## Запросы с Q
 
