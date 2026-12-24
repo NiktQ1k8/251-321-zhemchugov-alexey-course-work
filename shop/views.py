@@ -3,6 +3,8 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
+from rest_framework.fields import IntegerField
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import (
     AllowAny,
@@ -34,6 +36,12 @@ class BookViewSet(mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet):
     filter_backends = [DjangoFilterBackend, BookTitleSearchFilter]
     filterset_class = BookFilter
     search_fields = ("$title",)
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if "author_id" in self.kwargs:
+            return queryset.filter(authors__id=self.kwargs["author_id"])
+        return queryset
 
     def get_permissions(self):
         if self.action == "partial_update":
@@ -81,4 +89,12 @@ class OrderViewSet(
     serializer_class = OrderSerializer
 
     def get_queryset(self):
-        return Order.objects.filter(owner=self.request.user).order_by("pk")
+        queryset = Order.objects.filter(owner=self.request.user).order_by("pk")
+        book_param = self.request.query_params.get("book") if self.action == "list" else None
+        if book_param is not None:
+            try:
+                book_id = IntegerField(min_value=1).run_validation(book_param)
+            except ValidationError as error:
+                raise ValidationError({"book": error.detail}) from error
+            queryset = queryset.filter(book_id=book_id)
+        return queryset

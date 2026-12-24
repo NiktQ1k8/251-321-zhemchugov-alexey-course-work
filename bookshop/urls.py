@@ -13,6 +13,11 @@ router.register("orders", OrderViewSet, basename="order")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path(
+        "api/authors/<int:author_id>/books/",
+        BookViewSet.as_view({"get": "list"}),
+        name="author-book-list",
+    ),
     path("api/", include(router.urls)),
     path("api-auth/", include("rest_framework.urls")),
 ]
